@@ -36,13 +36,13 @@ public:
     }
 
     Vector &operator=(const Vector &other) {
-        if (this == &other) {
-            return *this;
+        if (this != &other) {
+            delete[] buffer_;
+            Vector tmp(other);
+            std::swap(size_, tmp.size_);
+            std::swap(capacity_, tmp.capacity_);
+            std::swap(buffer_, tmp.buffer_);
         }
-        Vector tmp(other);
-        std::swap(size_, tmp.size_);
-        std::swap(capacity_, tmp.capacity_);
-        std::swap(buffer_, tmp.buffer_);
         return *this;
     }
 
